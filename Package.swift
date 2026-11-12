@@ -21,6 +21,9 @@ let package = Package(
             dependencies: [
                 .product(name: "Lottie", package: "lottie-spm"),
                 .product(name: "DotLottie", package: "dotlottie-ios")
+            ],
+            resources: [
+                .process("Resources")
             ]
         ),
         .testTarget(
