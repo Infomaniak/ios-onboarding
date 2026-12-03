@@ -26,7 +26,7 @@ extension View {
 
 private struct TopScrollEdgeEffectHiddenModifier: ViewModifier {
     func body(content: Content) -> some View {
-        if #available(iOS 26.0, *) {
+        if #available(iOS 26.0, macOS 26.0, *) {
             content.scrollEdgeEffectHidden(for: .top)
         } else {
             content
