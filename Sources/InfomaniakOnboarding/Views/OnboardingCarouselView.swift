@@ -74,19 +74,38 @@ public struct OnboardingCarouselView<BottomView: View>: View {
                     value: displayedSlide
                 )
             }
+            #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             .toolbarBackground(.hidden, for: .navigationBar)
+            #endif
             .toolbar {
                 if let headerImage = configuration.headerImage {
+                    #if os(macOS)
+                    if #available(macOS 26.0, *) {
+                        ToolbarItem(placement: .principal) {
+                            headerImage
+                                .resizable()
+                                .scaledToFit()
+                        }
+                        .sharedBackgroundVisibility(.hidden)
+                    } else {
+                        ToolbarItem(placement: .principal) {
+                            headerImage
+                                .resizable()
+                                .scaledToFit()
+                        }
+                    }
+                    #else
                     ToolbarItem(placement: .principal) {
                         headerImage
                             .resizable()
                             .scaledToFit()
                     }
+                    #endif
                 }
                 if let dismissHandler = configuration.dismissHandler {
                     ToolbarItem(placement: .cancellationAction) {
-                        if #available(iOS 26.0, *) {
+                        if #available(iOS 26.0, macOS 26.0, *) {
                             Button(role: .close, action: dismissHandler)
                         } else {
                             Button(action: dismissHandler) {
@@ -106,7 +125,7 @@ public extension OnboardingCarouselView where BottomView == EmptyView {
     }
 }
 
-@available(iOS 17.0, *)
+@available(iOS 17.0, macOS 14.0, *)
 #Preview {
     @Previewable @State var selectedSlide = 0
 

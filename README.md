@@ -5,7 +5,7 @@ illustration over a tinted background wave), a page indicator and a customizable
 
 ## Requirements
 
-- iOS 16+
+- iOS 16+ or macOS 14+
 - Swift Package Manager
 - Dependencies (resolved automatically): [Lottie](https://github.com/airbnb/lottie-ios) and [DotLottie](https://github.com/LottieFiles/dotlottie-ios)
 
@@ -95,7 +95,7 @@ OnboardingCarouselView(configuration: configuration, selectedSlide: $selectedSli
     }
 ```
 
-On iOS 17+, prefer the two-parameter form `.onChange(of: selectedSlide) { _, newIndex in … }`.
+On iOS 17+ and macOS 14+, prefer the two-parameter form `.onChange(of: selectedSlide) { _, newIndex in … }`.
 
 ### Bottom view
 
@@ -172,6 +172,17 @@ let controller = UIHostingController(rootView: onboarding)
 
 `.constant(0)` is only fine without a `bottomView`: the selection is never written back.
 To observe or drive the selection from UIKit, wrap it in a small SwiftUI view that owns the `@State`.
+
+## AppKit
+
+Host the carousel in an `NSHostingController` on macOS:
+
+```swift
+let onboarding = OnboardingCarouselView(configuration: configuration, selectedSlide: .constant(0))
+let controller = NSHostingController(rootView: onboarding)
+```
+
+As with `UIHostingController`, use owned SwiftUI state when the selection needs to be observed or changed.
 
 ## Migrating from 1.x (UIKit)
 
