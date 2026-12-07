@@ -1,6 +1,6 @@
 /*
  Infomaniak Onboarding - iOS
- Copyright (C) 2025 Infomaniak Network SA
+ Copyright (C) 2026 Infomaniak Network SA
 
  This program is free software: you can redistribute it and/or modify
  it under the terms of the GNU General Public License as published by
@@ -16,25 +16,15 @@
  along with this program.  If not, see <http://www.gnu.org/licenses/>.
  */
 
-@preconcurrency import DotLottie
-import Foundation
-import UIKit
+import CoreGraphics
 
-public struct IKDotLottieConfiguration: Sendable {
-    public let filename: String
-    public let bundle: Bundle
-    public let isLooping: Bool
-    public let mode: Mode
-
-    public init(
-        filename: String,
-        bundle: Bundle,
-        isLooping: Bool,
-        mode: Mode = .forward
-    ) {
-        self.filename = filename
-        self.bundle = bundle
-        self.isLooping = isLooping
-        self.mode = mode
+enum OnboardingLayout {
+    enum Padding {
+        static let small: CGFloat = 12
+        static let large: CGFloat = 24
     }
+
+    static let illustrationMaxWidth: CGFloat = 300
+    static let pageIndicatorDotSize: CGFloat = 8
+    static let bottomViewAnimationDuration: Double = 0.25
 }
