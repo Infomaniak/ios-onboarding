@@ -33,11 +33,19 @@ struct SlideCarouselView: View {
 
     var body: some View {
         Group {
+            #if os(macOS)
+            SlidePagingMacOSView(
+                selectedSlide: clampedSelectedSlide,
+                slides: slides,
+                isScrollEnabled: isScrollEnabled
+            )
+            #else
             if #available(iOS 17.0, *) {
                 SlidePagingScrollView(selectedSlide: clampedSelectedSlide, slides: slides, isScrollEnabled: isScrollEnabled)
             } else {
                 SlidePagingTabView(selectedSlide: clampedSelectedSlide, slides: slides, isScrollEnabled: isScrollEnabled)
             }
+            #endif
         }
         // `clampedSelectedSlide` only clamps for display: the binding keeps the out-of-range
         // value when `slides` shrinks, so the selection and the page control would stay
@@ -48,5 +56,51 @@ struct SlideCarouselView: View {
                 selectedSlide = clampedIndex
             }
         }
+    }
+}
+
+private struct SlidePagingMacOSView: View {
+    @State private var dragOffset: CGFloat = 0
+
+    @Binding var selectedSlide: Int
+
+    let slides: [Slide]
+    let isScrollEnabled: Bool
+
+    var body: some View {
+        GeometryReader { proxy in
+            HStack(spacing: 0) {
+                ForEach(slides.indices, id: \.self) { index in
+                    SlideView(slide: slides[index], isCurrent: index == selectedSlide)
+                        .frame(width: proxy.size.width, height: proxy.size.height)
+                }
+            }
+            .offset(x: -CGFloat(selectedSlide) * proxy.size.width + dragOffset)
+            .contentShape(Rectangle())
+            .gesture(
+                DragGesture()
+                    .onChanged { value in
+                        guard isScrollEnabled else { return }
+                        dragOffset = value.translation.width
+                    }
+                    .onEnded { value in
+                        guard isScrollEnabled, !slides.isEmpty else {
+                            dragOffset = 0
+                            return
+                        }
+
+                        let proposedSlide = selectedSlide + (value.translation.width < 0 ? 1 : -1)
+                        let shouldPage = abs(value.translation.width) >= proxy.size.width * 0.2
+                        withAnimation {
+                            if shouldPage {
+                                selectedSlide = min(max(proposedSlide, 0), slides.count - 1)
+                            }
+                            dragOffset = 0
+                        }
+                    }
+            )
+        }
+        .clipped()
+        .ignoresSafeArea()
     }
 }

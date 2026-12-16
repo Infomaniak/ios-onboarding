@@ -34,7 +34,9 @@ struct SlidePagingTabView: View {
                     .tag(index)
             }
         }
+        #if os(iOS)
         .tabViewStyle(.page(indexDisplayMode: .never))
+        #endif
         .ignoresSafeArea()
     }
 }

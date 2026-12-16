@@ -18,7 +18,7 @@
 
 import SwiftUI
 
-@available(iOS 17.0, *)
+@available(iOS 17.0, macOS 14.0, *)
 struct SlidePagingScrollView: View {
     @Environment(\.isScrollEnabled) private var isScrollEnabledInEnvironment
 
@@ -42,7 +42,6 @@ struct SlidePagingScrollView: View {
             .scrollTargetLayout()
             .scrollBounceDisabled()
         }
-        .scrollIndicators(.hidden)
         .scrollTargetBehavior(.paging)
         .scrollPosition(id: Binding<Int?>(
             get: { selectedSlide },
@@ -60,5 +59,6 @@ struct SlidePagingScrollView: View {
         } action: { newValue in
             topSafeAreaInset = newValue
         }
+        .scrollIndicators(.hidden, axes: .horizontal)
     }
 }
