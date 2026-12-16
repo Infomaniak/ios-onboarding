@@ -24,18 +24,7 @@ struct SlideView: View {
 
     var body: some View {
         VStack {
-            SlideIllustrationView(content: slide.content, isCurrent: isCurrent)
-                .frame(maxWidth: OnboardingLayout.illustrationMaxWidth)
-                .padding(.top, OnboardingLayout.Padding.large)
-                .frame(maxWidth: .infinity)
-                .background {
-                    slide.backgroundImage
-                        .resizable()
-                        .renderingMode(slide.backgroundImageTintColor == nil ? .original : .template)
-                        .foregroundStyle(slide.backgroundImageTintColor ?? .clear)
-                        .accessibilityHidden(true)
-                        .ignoresSafeArea(edges: .top)
-                }
+            SlideHeaderView(slide: slide, isCurrent: isCurrent)
 
             slide.bottomView
                 .padding(.horizontal, OnboardingLayout.slideBottomViewHorizontalPadding)

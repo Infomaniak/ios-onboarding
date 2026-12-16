@@ -26,6 +26,8 @@ enum OnboardingLayout {
 
     // Same inset as the former UIKit cell: 8 margin + 16 container + 12 bottom view
     static let slideBottomViewHorizontalPadding: CGFloat = 36
+    /// Below this height the illustration is hidden instead of being squeezed (landscape)
+    static let illustrationMinHeight: CGFloat = 200
     static let illustrationMaxWidth: CGFloat = 300
     static let pageIndicatorDotSize: CGFloat = 8
     static let bottomViewAnimationDuration: Double = 0.25
