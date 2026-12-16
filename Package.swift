@@ -4,7 +4,7 @@ import PackageDescription
 
 let package = Package(
     name: "InfomaniakOnboarding",
-    platforms: [.iOS(.v13)],
+    platforms: [.iOS(.v16)],
     products: [
         .library(
             name: "InfomaniakOnboarding",
@@ -13,7 +13,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/airbnb/lottie-spm.git", from: "4.4.3"),
-        .package(url: "https://github.com/LottieFiles/dotlottie-ios", from: "0.11.1")
+        .package(url: "https://github.com/LottieFiles/dotlottie-ios", from: "0.18.0")
     ],
     targets: [
         .target(

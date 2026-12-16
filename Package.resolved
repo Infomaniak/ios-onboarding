@@ -1,13 +1,13 @@
 {
-  "originHash" : "b611d918cc47c7f751c4598bbb9cd66eaaf938b920ec24a6d05c03e29657fb59",
+  "originHash" : "6a734058e817d37ddb7b34c70bc9f0b89ab24294840c2ecf1446bafbdbfb00b1",
   "pins" : [
     {
       "identity" : "dotlottie-ios",
       "kind" : "remoteSourceControl",
       "location" : "https://github.com/LottieFiles/dotlottie-ios",
       "state" : {
-        "revision" : "4213e7298eb94b81ce08c226302759c34ce59366",
-        "version" : "0.11.1"
+        "revision" : "7f2f4ad577202a417cd84f5e956b9ce3f0a8f182",
+        "version" : "0.18.0"
       }
     },
     {

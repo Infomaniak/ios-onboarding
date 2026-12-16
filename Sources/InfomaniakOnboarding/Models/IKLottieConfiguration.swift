@@ -18,11 +18,13 @@
 
 import Foundation
 @preconcurrency import Lottie
-import UIKit
+import SwiftUI
 
 public struct IKLottieConfiguration: Sendable {
     public enum AnimationType: Sendable {
+        /// A JSON Lottie animation played by Airbnb's Lottie engine
         case json
+        /// A dotLottie animation played by the DotLottie engine, which supports themes (dotLottie V2)
         case dotLottie
     }
 
@@ -31,10 +33,13 @@ public struct IKLottieConfiguration: Sendable {
     public let bundle: Bundle
     public let animationType: AnimationType
     public let loopMode: LottieLoopMode
-    public let contentMode: UIView.ContentMode
+    public let contentMode: ContentMode
     public let loopFrameStart: Int?
     public let loopFrameEnd: Int?
+    /// Only used by `.json` animations
     public let lottieConfiguration: LottieConfiguration
+    /// The dotLottie theme to apply, only used by `.dotLottie` animations
+    public let themeId: String?
 
     public init(
         id: Int,
@@ -42,10 +47,11 @@ public struct IKLottieConfiguration: Sendable {
         bundle: Bundle,
         animationType: AnimationType = .json,
         loopMode: LottieLoopMode = .playOnce,
-        contentMode: UIView.ContentMode = UIView.ContentMode.scaleAspectFit,
+        contentMode: ContentMode = .fit,
         loopFrameStart: Int? = nil,
         loopFrameEnd: Int? = nil,
-        lottieConfiguration: LottieConfiguration = LottieConfiguration()
+        lottieConfiguration: LottieConfiguration = LottieConfiguration(),
+        themeId: String? = nil
     ) {
         self.id = id
         self.filename = filename
@@ -56,5 +62,6 @@ public struct IKLottieConfiguration: Sendable {
         self.loopFrameStart = loopFrameStart
         self.loopFrameEnd = loopFrameEnd
         self.lottieConfiguration = lottieConfiguration
+        self.themeId = themeId
     }
 }
